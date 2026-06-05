@@ -19,7 +19,7 @@ const CreatePost = ({ user, onPostCreated }) => {
     if (image) formData.append('image', image);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/posts', formData, {
+      const res = await axios.post('https://taskplanet-social-0lds.onrender.com/api/posts', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setContent('');

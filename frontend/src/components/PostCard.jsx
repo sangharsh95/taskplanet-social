@@ -28,7 +28,7 @@ const PostCard = ({ post, currentUser }) => {
     }
 
     try {
-      const res = await axios.post(`http://localhost:5000/api/posts/${post._id}/like`);
+      const res = await axios.post(`https://taskplanet-social-0lds.onrender.com/api/posts/${post._id}/like`);
       setLikes(res.data);
     } catch (err) {
       console.error('Error liking post', err);
@@ -42,7 +42,7 @@ const PostCard = ({ post, currentUser }) => {
     if (!newComment.trim()) return;
 
     try {
-      const res = await axios.post(`http://localhost:5000/api/posts/${post._id}/comment`, { text: newComment });
+      const res = await axios.post(`https://taskplanet-social-0lds.onrender.com/api/posts/${post._id}/comment`, { text: newComment });
       setComments(res.data);
       setNewComment('');
     } catch (err) {
@@ -77,7 +77,7 @@ const PostCard = ({ post, currentUser }) => {
       {post.imageUrl && (
         <CardMedia
           component="img"
-          image={`http://localhost:5000${post.imageUrl}`}
+          image={`https://taskplanet-social-0lds.onrender.com${post.imageUrl}`}
           alt="Post content"
           sx={{ maxHeight: 500, objectFit: 'contain', bgcolor: '#f0f0f0' }}
         />
